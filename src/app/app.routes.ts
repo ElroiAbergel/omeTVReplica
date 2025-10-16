@@ -1,3 +1,1 @@
-import { Routes } from '@angular/router';
-
-export const routes: Routes = [];
+// No longer used (NgModule routing in app-routing.module.ts)
