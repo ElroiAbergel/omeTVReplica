@@ -1,0 +1,49 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [breakpoints]="{ '960px': '40vw', '640px': '90vw' }"
+  [style]="{ width: '28rem' }"
+  header="Create account"
+  (onHide)="close()"
+>
+  <form class="flex flex-column gap-3" (ngSubmit)="onSubmit()" [formGroup]="form">
+    <div class="field flex flex-column gap-1">
+      <label>Name</label>
+      <input pInputText formControlName="name" placeholder="Your name" />
+      <small class="p-error" *ngIf="form.controls.name.touched && form.controls.name.invalid">
+        Min 2 chars
+      </small>
+    </div>
+
+    <div class="field flex flex-column gap-1">
+      <label>Email</label>
+      <input pInputText type="email" formControlName="email" placeholder="you@example.com" />
+      <small class="p-error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+        {{ form.controls.email.errors?.['required'] ? 'Required' : 'Invalid email' }}
+      </small>
+    </div>
+
+    <div class="field flex flex-column gap-1">
+      <label>Password</label>
+      <input pPassword formControlName="password" [feedback]="false" toggleMask="true" />
+      <small class="p-error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+        Min 4 chars
+      </small>
+    </div>
+
+    <div class="field flex flex-column gap-1">
+      <label>Confirm password</label>
+      <input pPassword formControlName="confirm" [feedback]="false" toggleMask="true" />
+      <small class="p-error" *ngIf="form.controls.confirm.touched && mismatch">
+        Passwords do not match
+      </small>
+    </div>
+
+    <div class="flex justify-content-end gap-2 mt-2">
+      <button pButton type="button" label="Cancel" class="p-button-text" (click)="close()"></button>
+      <button pButton type="submit" label="Create account" [disabled]="form.invalid || mismatch"></button>
+    </div>
+  </form>
+</p-dialog>
